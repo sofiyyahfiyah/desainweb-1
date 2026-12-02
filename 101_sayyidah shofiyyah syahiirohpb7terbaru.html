@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <title>Petal & Bloom</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-pink-50">
+
+    <nav class="bg-pink-600 text-white p-4">
+        <h1 class="text-xl font-bold">🌷 Petal & Bloom</h1>
+    </nav>
+
+    <section class="text-center p-12">
+        <h2 class="text-3xl font-bold text-pink-600">
+            Bunga Indah untuk Orang Tersayang
+        </h2>
+        <p class="mt-3">Menyediakan berbagai buket bunga cantik.</p>
+        <a href="#produk" class="bg-pink-600 text-white px-5 py-2 rounded inline-block mt-4">Lihat Produk</a>
+    </section>
+
+    <section id="produk" class="p-6 bg-white">
+        <h2 class="text-2xl font-bold text-center mb-5">Produk Kami</h2>
+        <div class="grid md:grid-cols-3 gap-4">
+            <div class="bg-pink-100 p-5 text-center rounded">
+                <h3>💐 Buket Wisuda</h3>
+                <p>Rp85.000</p>
+            </div>
+            <div class="bg-pink-100 p-5 text-center rounded">
+                <h3>🌹 Buket Mawar</h3>
+                <p>Rp120.000</p>
+            </div>
+            <div class="bg-pink-100 p-5 text-center rounded">
+                <h3>🌻 Buket Matahari</h3>
+                <p>Rp95.000</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="p-6">
+        <h2 class="text-2xl text-center font-bold mb-4">Form Pemesanan</h2>
+        <form class="max-w-md mx-auto bg-white p-5 rounded shadow"
+            onsubmit="event.preventDefault(); alert('Pesanan berhasil!')">
+            <input class="border p-2 w-full mb-3" placeholder="Nama" required>
+            <input class="border p-2 w-full mb-3" type="email" placeholder="Email" required>
+            <select class="border p-2 w-full mb-3" required>
+                <option value="">Pilih Bunga</option>
+                <option>Buket Wisuda</option>
+                <option>Buket Mawar</option>
+                <option>Buket Matahari</option>
+            </select>
+            <button class="bg-pink-600 text-white p-2 w-full rounded">
+                Pesan Sekarang
+            </button>
+        </form>
+    </section>
+
+    <footer class="bg-pink-600 text-white text-center p-4">
+        © 2026 Petal & Bloom
+    </footer>
+
+</body>
+
+</html>
