@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Form Registrasi</title>
+
+    <style>
+        body {
+            font-family: "Times New Roman", serif;
+            font-size: 12px;
+        }
+
+        .form-container {
+            width: 350px;
+            margin: 20px auto;
+        }
+
+        h3 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        table {
+            width: 100%;
+        }
+
+        td {
+            padding: 3px;
+            vertical-align: top;
+        }
+
+        input,
+        textarea,
+        select {
+            font-family: inherit;
+            font-size: 11px;
+            box-sizing: border-box;
+        }
+
+        input[type="text"],
+        input[type="tel"],
+        input[type="email"],
+        input[type="url"],
+        input[type="date"],
+        textarea,
+        select {
+            width: 180px;
+        }
+
+        textarea {
+            height: 45px;
+        }
+
+        .error {
+            color: red;
+            font-size: 11px;
+            display: block;
+        }
+
+        .success {
+            color: green;
+            text-align: center;
+            margin-top: 10px;
+        }
+
+        .buttons {
+            text-align: center;
+        }
+
+        button {
+            font-size: 11px;
+            margin: 3px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="form-container">
+        <h3>FORM REGISTRASI</h3>
+
+        <form id="formRegistrasi" novalidate>
+            <table>
+                <tr>
+                    <td><label for="nama">Nama</label></td>
+                    <td>
+                        <input type="text" id="nama" placeholder="Masukkan Nama">
+                        <span class="error" id="errNama"></span>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td><label for="alamat">Alamat</label></td>
+                    <td>
+                        <textarea id="alamat" placeholder="Masukkan Alamat"></textarea>
+                        <span class="error" id="errAlamat"></span>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td><label for="tanggal">Tanggal Lahir</label></td>
+                    <td>
+                        <input type="date" id="tanggal">
+                    </td>
+                </tr>
+
+                <tr>
+                    <td><label for="telepon">Telepon</label></td>
+                    <td>
+                        <input type="tel" id="telepon" placeholder="Masukkan No. Telp">
+                        <span class="error" id="errTelepon"></span>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td><label for="url">URL</label></td>
+                    <td>
+                        <input type="url" id="url" placeholder="https://contoh.com">
+                        <span class="error" id="errUrl"></span>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td><label for="email">Email</label></td>
+                    <td>
+                        <input type="email" id="email" placeholder="nama@contoh.com">
+                        <span class="error" id="errEmail"></span>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td><label for="jurusan">Jurusan</label></td>
+                    <td>
+                        <select id="jurusan">
+                            <option value="">Pilih Informasi</option>
+                            <option value="Informatika">Informatika</option>
+                            <option value="Bisnis Digital">
+                                Bisnis Digital
+                            </option>
+                            <option value="Manajemen">Manajemen</option>
+                            <option value="Akuntansi">Akuntansi</option>
+                        </select>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td colspan="2" class="buttons">
+                        <button type="submit">Kirim</button>
+                        <button type="reset">Batal</button>
+                    </td>
+                </tr>
+            </table>
+
+            <div id="hasil"></div>
+        </form>
+    </div>
+
+    <script>
+        const form = document.getElementById("formRegistrasi");
+
+        form.addEventListener("submit", function (event) {
+            event.preventDefault();
+
+            const nama = document.getElementById("nama").value.trim();
+            const alamat = document.getElementById("alamat").value.trim();
+            const telepon = document.getElementById("telepon").value.trim();
+            const url = document.getElementById("url").value.trim();
+            const email = document.getElementById("email").value.trim();
+
+            document.querySelectorAll(".error").forEach(function (el) {
+                el.textContent = "";
+            });
+
+            document.getElementById("hasil").textContent = "";
+            document.getElementById("hasil").className = "";
+
+            let valid = true;
+
+            // Nama wajib diisi
+            if (nama === "") {
+                document.getElementById("errNama").textContent =
+                    "Nama wajib diisi!";
+                valid = false;
+            }
+
+            // Alamat wajib diisi
+            if (alamat === "") {
+                document.getElementById("errAlamat").textContent =
+                    "Alamat wajib diisi!";
+                valid = false;
+            }
+
+            // Telepon wajib diisi
+            if (telepon === "") {
+                document.getElementById("errTelepon").textContent =
+                    "Nomor telepon wajib diisi!";
+                valid = false;
+            } else if (!/^[0-9+()\-\s]{8,20}$/.test(telepon) ||
+                !/[0-9]/.test(telepon)) {
+                document.getElementById("errTelepon").textContent =
+                    "Format nomor telepon tidak valid!";
+                valid = false;
+            }
+
+            // URL boleh kosong, tetapi harus valid jika diisi
+            if (url !== "") {
+                try {
+                    const parsedUrl = new URL(url);
+
+                    if (
+                        !["http:", "https:"].includes(parsedUrl.protocol) ||
+                        !parsedUrl.hostname.includes(".") ||
+                        parsedUrl.hostname.startsWith(".") ||
+                        parsedUrl.hostname.endsWith(".")
+                    ) {
+                        throw new Error("URL tidak valid");
+                    }
+                } catch (e) {
+                    document.getElementById("errUrl").textContent =
+                        "URL salah! Contoh: https://contoh.com";
+                    valid = false;
+                }
+            }
+
+            // Email boleh kosong, tetapi harus valid jika diisi
+            const polaEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+            if (email !== "" && !polaEmail.test(email)) {
+                document.getElementById("errEmail").textContent =
+                    "Email salah! Contoh: nama@contoh.com";
+                valid = false;
+            }
+
+            if (valid) {
+                document.getElementById("hasil").className = "success";
+                document.getElementById("hasil").textContent =
+                    "Data registrasi berhasil divalidasi!";
+            }
+        });
+
+        // Bersihkan pesan ketika tombol Batal digunakan
+        form.addEventListener("reset", function () {
+            document.querySelectorAll(".error").forEach(function (el) {
+                el.textContent = "";
+            });
+
+            document.getElementById("hasil").textContent = "";
+            document.getElementById("hasil").className = "";
+        });
+    </script>
+
+</body>
+
+</html>s
